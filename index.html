@@ -539,7 +539,8 @@ function saveManualDealer(){
   try{
     const res=await fetch(SHEET_CSV,{cache:'no-store'});
     if(!res.ok)throw new Error('HTTP '+res.status);
-    const dealers=rowsToDealers(parseCSV(await res.text()));
+    // .normalize('NFC'): Google Sheet trả tiếng Việt dạng tách dấu (NFD), phải gộp về NFC mới so khớp được
+    const dealers=rowsToDealers(parseCSV((await res.text()).normalize('NFC')));
     if(!dealers.length)throw new Error('empty');
     DEALERS=dealers;
     dealerStatus.textContent='✓ '+dealers.length+' khách hàng — lấy trực tiếp từ danh sách công ty.';
